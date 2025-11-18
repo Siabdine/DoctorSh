@@ -1,0 +1,118 @@
+<div class="min-h-screen bg-gray-50 p-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Mes Rendez-vous</h2>
+      <button (click)="showNewAppointment = true" 
+        class="bg-emerald-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+        Nouveau Rendez-vous
+      </button>
+    </div>
+
+    <!-- Modal Nouveau RDV -->
+    <div *ngIf="showNewAppointment" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+      <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full m-4 p-8">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-xl font-bold text-gray-800">Demander un Rendez-vous</h3>
+          <button (click)="showNewAppointment = false" class="text-gray-500 hover:text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form (ngSubmit)="bookAppointment()">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Choisir un docteur</label>
+              <select [(ngModel)]="newAppointment.doctorId" name="doctorId" required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                <option value="">Sélectionnez un docteur</option>
+                <option *ngFor="let doc of doctors" [value]="doc.id">
+                  {{ doc.name }} - {{ doc.specialty }}
+                </option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Date</label>
+                <input type="date" [(ngModel)]="newAppointment.date" name="date" required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Heure</label>
+                <select [(ngModel)]="newAppointment.time" name="time" required
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500">
+                  <option value="">Sélectionnez une heure</option>
+                  <option *ngFor="let time of availableTimes" [value]="time">{{ time }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Motif de consultation</label>
+              <textarea [(ngModel)]="newAppointment.reason" name="reason" rows="4" required
+                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500"
+                placeholder="Décrivez brièvement la raison de votre visite..."></textarea>
+            </div>
+          </div>
+
+          <div class="mt-6 flex gap-4">
+            <button type="submit" 
+              class="flex-1 bg-emerald-600 text-white py-3 rounded-lg font-medium hover:bg-emerald-700 transition-colors">
+              Confirmer le rendez-vous
+            </button>
+            <button type="button" (click)="showNewAppointment = false"
+              class="px-6 bg-gray-200 text-gray-700 py-3 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+              Annuler
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Liste des rendez-vous -->
+    <div class="grid grid-cols-1 gap-4">
+      <div *ngFor="let apt of appointments" 
+        class="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow">
+        <div class="flex justify-between items-start">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-2">
+              <h3 class="text-lg font-bold text-gray-800">{{ apt.doctor }}</h3>
+              <span [class]="'px-3 py-1 rounded-full text-xs font-medium ' + 
+                (apt.status === 'Confirmé' ? 'bg-emerald-100 text-emerald-700' : 
+                 apt.status === 'En attente' ? 'bg-orange-100 text-orange-700' : 
+                 'bg-gray-100 text-gray-700')">
+                {{ apt.status }}
+              </span>
+            </div>
+            <p class="text-sm text-gray-600 mb-3">{{ apt.specialty }} • {{ apt.type }}</p>
+            <div class="flex items-center gap-6 text-sm text-gray-600">
+              <span class="flex items-center gap-2">
+                📅 {{ apt.date }}
+              </span>
+              <span class="flex items-center gap-2">
+                🕐 {{ apt.time }}
+              </span>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button *ngIf="apt.status !== 'Terminé'" 
+              class="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-lg hover:bg-emerald-100 transition-colors text-sm font-medium">
+              Modifier
+            </button>
+            <button *ngIf="apt.status !== 'Terminé'" 
+              (click)="cancelAppointment(apt.id)"
+              class="px-4 py-2 bg-red-50 text-red-700 rounded-lg hover:bg-red-100 transition-colors text-sm font-medium">
+              Annuler
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,159 @@
+<div class="container">
+  <div class="card">
+    <!-- En-tête -->
+    <div class="header">
+      <h1>Créer un compte</h1>
+      <p>Complétez les informations pour vous inscrire</p>
+    </div>
+
+    <!-- Indicateur de progression -->
+    <div class="progress-bar">
+      <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Informations</span>
+      </div>
+      <div class="step-line" [class.active]="currentStep > 1"></div>
+      <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Compte</span>
+      </div>
+      <div class="step-line" [class.active]="currentStep > 2"></div>
+      <div class="step" [class.active]="currentStep >= 3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Rôle</span>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      
+      <!-- Étape 1: Informations personnelles -->
+      <div class="step-content" *ngIf="currentStep === 1">
+        <h2>Informations personnelles</h2>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" formControlName="nom" placeholder="Votre nom">
+            <span class="error" *ngIf="form.get('nom')?.touched && form.get('nom')?.invalid">
+              {{ getFieldError('nom') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" formControlName="prenom" placeholder="Votre prénom">
+            <span class="error" *ngIf="form.get('prenom')?.touched && form.get('prenom')?.invalid">
+              {{ getFieldError('prenom') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Téléphone *</label>
+          <input type="tel" formControlName="telephone" placeholder="Ex: 0612345678">
+          <span class="error" *ngIf="form.get('telephone')?.touched && form.get('telephone')?.invalid">
+            {{ getFieldError('telephone') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Date de naissance</label>
+          <input type="date" formControlName="date_naissance">
+        </div>
+      </div>
+
+      <!-- Étape 2: Compte -->
+      <div class="step-content" *ngIf="currentStep === 2">
+        <h2>Informations de compte</h2>
+        
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" formControlName="email" placeholder="votre@email.com">
+          <span class="error" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+            {{ getFieldError('email') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Mot de passe *</label>
+          <input type="password" formControlName="mot_de_passe" placeholder="••••••••">
+          <span class="error" *ngIf="form.get('mot_de_passe')?.touched && form.get('mot_de_passe')?.invalid">
+            {{ getFieldError('mot_de_passe') }}
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Confirmer le mot de passe *</label>
+          <input type="password" formControlName="confirm_password" placeholder="••••••••">
+          <span class="error" *ngIf="form.get('confirm_password')?.touched && !passwordsMatch">
+            Les mots de passe ne correspondent pas
+          </span>
+        </div>
+      </div>
+
+      <!-- Étape 3: Rôle -->
+      <div class="step-content" *ngIf="currentStep === 3">
+        <h2>Type de compte</h2>
+        
+        <div class="role-cards">
+          <div class="role-card" 
+               [class.selected]="form.get('role')?.value === 'Patient'"
+               (click)="onRoleChange('Patient')">
+            <div class="role-icon">👤</div>
+            <h3>Patient</h3>
+            <p>Prendre rendez-vous et consulter mes informations</p>
+          </div>
+
+          <div class="role-card" 
+               [class.selected]="form.get('role')?.value === 'Medecin'"
+               (click)="onRoleChange('Medecin')">
+            <div class="role-icon">⚕️</div>
+            <h3>Médecin</h3>
+            <p>Gérer mes consultations et mes patients</p>
+          </div>
+
+          <div class="role-card" 
+               [class.selected]="form.get('role')?.value === 'Admin'"
+               (click)="onRoleChange('Admin')">
+            <div class="role-icon">⚙️</div>
+            <h3>Admin</h3>
+            <p>Gérer la plateforme et les utilisateurs</p>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="form.get('role')?.value === 'Medecin'">
+          <label>Spécialité *</label>
+          <select formControlName="specialite_id">
+            <option [value]="null">Sélectionnez une spécialité</option>
+            <option *ngFor="let spec of specialites" [value]="spec.id">
+              {{ spec.nom }}
+            </option>
+          </select>
+          <span class="error" *ngIf="form.get('role')?.value === 'Medecin' && !form.get('specialite_id')?.value">
+            Veuillez sélectionner une spécialité
+          </span>
+        </div>
+      </div>
+
+      <!-- Boutons de navigation -->
+      <div class="button-group">
+        <button type="button" class="btn-secondary" *ngIf="currentStep > 1" (click)="prevStep()">
+          Précédent
+        </button>
+        <button type="button" class="btn-primary" *ngIf="currentStep < 3" 
+                (click)="nextStep()" [disabled]="!isStepValid()">
+          Suivant
+        </button>
+        <button type="submit" class="btn-primary" *ngIf="currentStep === 3" 
+                [disabled]="!isStepValid()">
+          S'inscrire
+        </button>
+      </div>
+    </form>
+
+    <div class="footer">
+      <p>Vous avez déjà un compte ? <a href="/login">Se connecter</a></p>
+    </div>
+  </div>
+</div>

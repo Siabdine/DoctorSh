@@ -1,0 +1,58 @@
+<div class="min-h-screen bg-gray-50 p-8">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Mes Documents Médicaux</h2>
+
+    <!-- Filtres -->
+    <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+      <div class="flex flex-wrap gap-2">
+        <button *ngFor="let cat of categories" 
+          (click)="selectedCategory = cat"
+          [class]="'px-4 py-2 rounded-lg font-medium transition-colors ' + 
+            (selectedCategory === cat ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200')">
+          {{ cat }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Liste des documents -->
+    <div class="grid grid-cols-1 gap-4">
+      <div *ngFor="let doc of filteredDocuments" 
+        class="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-shadow">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-4 flex-1">
+            <div class="text-4xl">{{ getIconForType(doc.type) }}</div>
+            <div class="flex-1">
+              <h3 class="font-semibold text-gray-800">{{ doc.name }}</h3>
+              <div class="flex items-center gap-4 mt-1 text-sm text-gray-500">
+                <span>📅 {{ doc.date }}</span>
+                <span>💾 {{ doc.size }}</span>
+                <span class="px-2 py-1 bg-emerald-50 text-emerald-700 rounded text-xs font-medium">
+                  {{ doc.category }}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button (click)="viewDocument(doc)"
+              class="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-lg hover:bg-emerald-100 transition-colors font-medium">
+              Ouvrir
+            </button>
+            <button (click)="downloadDocument(doc)"
+              class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message si aucun document -->
+    <div *ngIf="filteredDocuments.length === 0" class="bg-white rounded-xl shadow-sm p-12 text-center">
+      <div class="text-6xl mb-4">📭</div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-2">Aucun document trouvé</h3>
+      <p class="text-gray-500">Aucun document ne correspond à ce filtre.</p>
+    </div>
+  </div>
+</div>

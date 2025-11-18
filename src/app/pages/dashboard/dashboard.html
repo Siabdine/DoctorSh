@@ -1,0 +1,106 @@
+
+<div class="min-h-screen bg-gray-50 flex">
+  <!-- Sidebar -->
+ 
+  <!-- Main Content -->
+<div class="ml-20  max-w-7xl w-full mx-auto p-7 flex-1 pl-0">
+
+    <!-- Header -->
+    <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Bienvenue, {{ currentUser.nom }}</h2>
+      <p class="text-gray-500 mt-1">Voici votre aperçu de santé aujourd'hui</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+      <div *ngFor="let stat of stats" 
+        class="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-all cursor-pointer">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm mb-1">{{ stat.label }}</p>
+            <h3 class="text-3xl font-bold text-gray-800">{{ stat.value }}</h3>
+          </div>
+          <div [class]="'p-3 rounded-lg bg-' + stat.color + '-50'">
+            <span [class]="'text-' + stat.color + '-600'" [innerHTML]="getIcon(stat.icon)"></span>
+          </div>
+        </div>  
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="bg-linear-to-r from-emerald-600 to-emerald-700 rounded-xl shadow-lg p-8 mb-6 text-white max-w-5xl mx-auto">
+      <h3 class="text-xl font-bold mb-4">Actions Rapides</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button (click)="navigateTo('appointments')" 
+          class="bg-white/20 hover:bg-white/30 backdrop-blur-sm p-4 rounded-lg transition-all text-left">
+          <div class="flex items-center gap-3">
+            <span [innerHTML]="getIcon('calendar')"></span>
+            <span class="font-semibold">Prendre RDV</span>
+          </div>
+        </button>
+        <button (click)="navigateTo('doctors')" 
+          class="bg-white/20 hover:bg-white/30 backdrop-blur-sm p-4 rounded-lg transition-all text-left">
+          <div class="flex items-center gap-3">
+            <span [innerHTML]="getIcon('users')"></span>
+            <span class="font-semibold">Voir les Docteurs</span>
+          </div>
+        </button>
+        <button (click)="navigateTo('chatbot')" 
+          class="bg-white/20 hover:bg-white/30 backdrop-blur-sm p-4 rounded-lg transition-all text-left">
+          <div class="flex items-center gap-3">
+            <span [innerHTML]="getIcon('chat')"></span>
+            <span class="font-semibold">ChatBot Santé</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Upcoming Appointments -->
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Prochains Rendez-vous</h3>
+        <div class="space-y-4">
+          <div *ngFor="let apt of upcomingAppointments" 
+            class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="font-semibold text-gray-800">{{ apt.doctor }}</p>
+                <p class="text-sm text-gray-500">{{ apt.specialty }}</p>
+              </div>
+              <span [class]="'px-3 py-1 rounded-full text-xs font-medium ' + 
+                (apt.status === 'Confirmé' ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-orange-700')">
+                {{ apt.status }}
+              </span>
+            </div>
+            <div class="flex items-center gap-4 text-sm text-gray-600">
+              <span>📅 {{ apt.date }}</span>
+              <span>🕐 {{ apt.time }}</span>
+            </div>
+          </div>
+        </div>
+        <button (click)="navigateTo('appointments')" 
+          class="w-full mt-4 bg-emerald-50 text-emerald-700 py-2 rounded-lg font-medium hover:bg-emerald-100 transition-colors">
+          Voir tous les rendez-vous
+        </button>
+      </div>
+
+      <!-- Recent Activities -->
+      <div class="bg-white rounded-xl shadow-sm p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Activités Récentes</h3>
+        <div class="space-y-4">
+          <div *ngFor="let activity of recentActivities" 
+            class="flex items-start gap-4">
+            <div class="p-2 bg-emerald-50 rounded-lg">
+              <span class="text-emerald-600" [innerHTML]="getIcon(activity.icon)"></span>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm text-gray-800">{{ activity.message }}</p>
+              <p class="text-xs text-gray-500 mt-1">Il y a {{ activity.time }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+  <div class="w-full max-w-md md:max-w-lg bg-white rounded-xl shadow-lg p-6">
+    <!-- Header -->
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Connexion</h2>
+      <p class="text-gray-500 mt-1">Connectez-vous à votre compte</p>
+    </div>
+
+    <!-- Formulaire -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <!-- Email ou Téléphone -->
+      <div class="relative">
+        <label for="login" class="block text-sm font-medium text-gray-700 mb-1">Email ou Téléphone</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0z"/>
+              <path d="M12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z"/>
+            </svg>
+          </span>
+          <input type="text" id="login" formControlName="login" placeholder="exemple@email.com ou +229 XX XX XX XX"
+            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+        </div>
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="relative">
+        <label for="mot_de_passe" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M12 11c1.657 0 3 1.343 3 3v1H9v-1c0-1.657 1.343-3 3-3z"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </span>
+          <input type="password" id="mot_de_passe" formControlName="mot_de_passe" placeholder="••••••••"
+            class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+        </div>
+      </div>
+
+      <!-- Message d'erreur -->
+      <div *ngIf="errorMessage" class="text-red-500 text-sm">{{ errorMessage }}</div>
+
+      <!-- Bouton -->
+      <button type="submit" [disabled]="isLoading"
+        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-md font-medium disabled:opacity-50 transition-colors">
+        {{ isLoading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <!-- Lien inscription -->
+    <p class="mt-4 text-center text-gray-500 text-sm">
+      Pas de compte ? 
+      <a (click)="goToRegister()" class="text-emerald-600 hover:underline cursor-pointer">Inscription</a>
+    </p>
+  </div>
+</div>

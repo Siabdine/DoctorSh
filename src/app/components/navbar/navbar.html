@@ -1,0 +1,84 @@
+<nav class="bg-white/90 backdrop-blur-lg border-b border-gray-200 sticky top-0 z-50">
+  <div class="max-w-[1400px] mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+
+    <!-- Logo -->
+    <h1 class="text-3xl font-extrabold tracking-tight text-[#198754]">
+      Doctor<span class="text-gray-900">Sh</span>
+    </h1>
+
+    <!-- Desktop menu -->
+    <ul class="hidden md:flex items-center gap-3 text-[15px] font-medium">
+      <li>
+        <a routerLink="/" routerLinkActive="bg-[#157347] text-white"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white transition-all duration-300">
+          Accueil
+        </a>
+      </li>
+      <li>
+        <a routerLink="/services" routerLinkActive="bg-[#157347] text-white"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white transition-all duration-300">
+          Services
+        </a>
+      </li>
+      <li>
+        <a routerLink="/apropos" routerLinkActive="bg-[#157347] text-white"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white transition-all duration-300">
+          À propos
+        </a>
+      </li>
+      <li>
+        <a routerLink="/login" routerLinkActive="bg-[#157347] text-white"
+           [routerLinkActiveOptions]="{ exact: true }"
+           class="px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white shadow-md hover:shadow-lg transition-all duration-300">
+          Commencez
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile menu button -->
+    <div class="md:hidden">
+      <button (click)="toggle()" class="focus:outline-none">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile menu -->
+  <ul [class.hidden]="!open" class="md:hidden flex flex-col gap-2 px-6 pb-4">
+    <li>
+      <a routerLink="/" routerLinkActive="bg-[#157347] text-white"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white transition-all duration-300">
+        Accueil
+      </a>
+    </li>
+    <li>
+      <a routerLink="/services" routerLinkActive="bg-[#157347] text-white"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white transition-all duration-300">
+        Services
+      </a>
+    </li>
+    <li>
+      <a routerLink="/apropos" routerLinkActive="bg-[#157347] text-white"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white transition-all duration-300">
+        À propos
+      </a>
+    </li>
+    <li>
+      <a routerLink="/login" routerLinkActive="bg-[#157347] text-white"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-[#157347] hover:text-white shadow-md hover:shadow-lg transition-all duration-300">
+        Commencez
+      </a>
+    </li>
+  </ul>
+</nav>

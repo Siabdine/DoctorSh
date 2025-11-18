@@ -1,0 +1,42 @@
+<div class="flex min-h-screen bg-gray-50">
+
+  <!-- SIDEBAR -->
+  <div class="w-64 bg-emerald-700 text-white fixed h-full overflow-y-auto shadow-lg">
+    <div class="p-6">
+      <h1 class="text-2xl font-bold">DoctorSh</h1>
+      <p class="text-emerald-200 text-sm mt-1">Espace Patient</p>
+    </div>
+    
+    <nav class="px-4 space-y-2">
+      <button *ngFor="let item of menuItems"  
+        (click)="navigateTo(item.route)"
+        [class]="'w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ' + 
+          (activeRoute === item.route ? 'bg-emerald-600 text-white shadow-md' : 'text-emerald-100 hover:bg-emerald-600/50')">
+        <span [innerHTML]="item.icon"></span>
+        <span class="font-medium">{{ item.label }}</span>
+      </button>
+    </nav>
+
+    <div class="p-4 mt-8 border-t border-emerald-600">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center font-bold">
+          {{ currentUser.avatar }}
+        </div>
+        <div>
+          <p class="font-semibold text-sm">{{ currentUser.nom }} {{ currentUser.prenom }}</p>
+          <p class="text-emerald-200 text-xs">{{ currentUser.email }}</p>
+        </div>
+      </div>
+      <button (click)="logout()" class="w-full bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-lg text-sm transition-colors">
+        Déconnexion
+      </button>
+    </div>
+  </div>
+
+
+  <!-- MAIN CONTENT -->
+  <div class="ml-64 flex-1 p-8">
+    <router-outlet></router-outlet>
+  </div>
+
+</div>
